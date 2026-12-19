@@ -2,53 +2,73 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kalkulator Angka Kredit JF Guru</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eeedf3;--ink:#1b1230;--mut:#6a6382;--ac:#fbba18;--dk:#2b1744;--ok:#16794f;--no:#b4380f;--ln:#d9d5e3}
+:root{--bg:#f6f6f5;--card:#ffffff;--sub:#faf9f7;--ink:#0d0d0d;--mut:#666562;--ac:#f25c05;--ac2:#d94e00;--ac-soft:#fff3eb;--dk:#121110;--ok:#0f7a4c;--ok-bg:#e6f6ee;--no:#b42318;--no-bg:#fdeceb;--ln:#e6e4e0;--sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.03)}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--dk);padding:18px 24px 0}
-header h1{margin:0 0 10px;font-size:24px;font-weight:800;color:var(--ac);letter-spacing:-.01em}
-nav{display:flex;flex-wrap:wrap}
-nav button{background:none;border:0;color:#c9bfe0;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
-nav button.on{color:#fff;border-color:var(--ac)}
-main{max-width:1100px;margin:20px auto;padding:0 16px}
+body{margin:0;font:14.5px/1.55 'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;
+ background-image:linear-gradient(to right,rgba(0,0,0,.025) 1px,transparent 1px),linear-gradient(180deg,#f6f6f5 0%,#f6f6f5 72%,#fff0e6 100%);
+ background-size:220px 100%,100% 100%;min-height:100vh}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:28px;height:28px;flex-shrink:0}
+header h1{margin:0;font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.025em;white-space:nowrap}
+header h1 span{color:var(--ac)}
+nav{display:flex;flex-wrap:wrap;gap:4px;background:#f2f1ef;padding:4px;border-radius:999px;border:1px solid var(--ln)}
+nav button{background:none;border:0;color:var(--mut);padding:7px 14px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;border-radius:999px;transition:all .15s ease}
+nav button:hover{color:var(--ink)}
+nav button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+main{max-width:1120px;margin:24px auto 48px;padding:0 18px}
 .g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.c{background:#fff;border:1px solid var(--ln);border-radius:4px;padding:16px;margin-bottom:14px}
-.sub{background:#f7f6fb;border:1px solid var(--ln);border-radius:4px;padding:14px;margin-top:14px}
-.sub h3{margin:0 0 8px;font-size:14px;color:var(--dk)}
-.hint{margin:8px 0 0;font-size:13px;color:var(--mut)}
-.st{border-left:5px solid var(--ac)}
-.st b{display:block;font-size:34px;font-weight:800;line-height:1.1}
-.st span{color:var(--mut)}
-.sum-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin-top:10px}
-.sum-box{background:#f7f6fb;border:1px solid var(--ln);border-radius:4px;padding:10px 12px}
-.sum-box span{display:block;font-size:12px;color:var(--mut)}
-.sum-box b{display:block;font-size:18px;font-weight:800;color:var(--ink)}
-.sum-box.tot{background:#2b1744;border-color:#2b1744}
-.sum-box.tot span{color:#d8d0ec}
-.sum-box.tot b{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:var(--sh)}
+.c>b{font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.sub{background:var(--sub);border:1px solid var(--ln);border-radius:10px;padding:16px;margin-top:16px}
+.sub h3{margin:0 0 10px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.hint{margin:10px 0 0;font-size:12.5px;color:var(--mut)}
+.st{position:relative;overflow:hidden;border-radius:14px;padding:20px;background:linear-gradient(180deg,#ffffff 0%,#fff9f5 100%)}
+.st::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--ac),#ff9f5a);opacity:.85}
+.st b{display:block;font-size:36px;font-weight:700;line-height:1.05;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink);margin-bottom:6px}
+.st span{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.sum-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin-top:14px}
+.sum-box{background:#faf9f7;border:1px solid var(--ln);border-radius:10px;padding:12px 14px}
+.sum-box span{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:3px}
+.sum-box b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sum-box.tot{background:linear-gradient(135deg,#181412 0%,#2c190d 100%);border-color:#2c190d;box-shadow:0 8px 20px rgba(242,92,5,.18)}
+.sum-box.tot span{color:#d8cdc5}
+.sum-box.tot b{color:#ff8a47}
 table{width:100%;border-collapse:collapse}
-th,td{padding:8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
-th{font-size:13px;color:var(--mut);font-weight:600}
+th,td{padding:11px 10px;border-bottom:1px solid #efedea;text-align:left;vertical-align:middle;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600;background:#faf9f7}
+tbody tr:hover td{background:#fcfbfa}
 .tw{overflow-x:auto}
-input,select,textarea{width:100%;padding:8px;border:1px solid var(--ln);border-radius:4px;font:inherit;background:#fff}
-input[readonly]{background:#f1eff7;color:var(--ink)}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--dk);outline-offset:1px}
-label{font-size:13px;font-weight:600;color:var(--mut)}
-button.b{background:var(--dk);color:#fff;border:0;border-radius:4px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
-button.b.au{background:var(--ac);color:var(--ink)}
-button.s{background:none;border:0;color:var(--no);cursor:pointer;font:inherit;padding:0 6px}
-.bar{height:10px;background:#e3dfee;border-radius:2px;overflow:hidden;min-width:90px}
-.bar i{display:block;height:100%;background:var(--ac)}
-.tag{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border-radius:3px;font-size:13px;font-weight:600;background:#e3dfee}
-.tag.ok{background:#d6efe3;color:var(--ok)}.tag.no{background:#fbe0d3;color:var(--no)}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid #dedcd7;border-radius:8px;font:inherit;font-size:14px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input[readonly]{background:#f3f2ef;color:var(--mut)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(242,92,5,.15)}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:4px}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s,transform .1s;box-shadow:0 1px 2px rgba(242,92,5,.25)}
+button.b:hover{background:var(--ac2)}
+button.b:active{transform:translateY(1px)}
+button.b.au{background:var(--dk);color:#fff;box-shadow:none}
+button.b.au:hover{background:#2a2725}
+button.s{background:none;border:0;color:var(--no);cursor:pointer;font:inherit;font-size:13px;font-weight:600;padding:4px 8px;border-radius:6px}
+button.s:hover{background:var(--no-bg)}
+.bar{height:8px;background:#edeae6;border-radius:999px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),#ff944d)}
+.tag{display:inline-flex;align-items:center;margin:2px 4px 2px 0;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#f0eeeb;color:#4a4845}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.no{background:var(--no-bg);color:var(--no)}
 .hide{display:none}
-#err{color:var(--no);font-weight:600;min-height:22px}
+#err{color:var(--no);font-size:13.5px;font-weight:600;min-height:20px;margin:0 0 10px}
+#login{margin:56px auto;max-width:390px;padding:30px 28px;border-radius:18px;box-shadow:0 20px 50px rgba(242,92,5,.08),0 2px 6px rgba(0,0,0,.04);
+ background:linear-gradient(180deg,#ffffff 0%,#ffffff 72%,#fff4ec 100%);border:1px solid var(--ln)}
+#login h2{margin:0 0 4px;font-size:22px;font-weight:700;letter-spacing:-.025em}
+#login p.subt{margin:0 0 20px;font-size:13.5px;color:var(--mut)}
+#login button.b{width:100%;padding:11px;font-size:14px;margin-top:4px}
 /* Dokumen cetak */
 .doc{background:#fff;color:#000;font:12px/1.35 'Times New Roman',Times,serif;padding:24px 28px;margin-bottom:14px;border:1px solid var(--ln)}
 .doc table{border-collapse:collapse;width:100%}
-.doc td,.doc th{border:1px solid #000;padding:3px 6px;font:inherit;color:#000;text-align:center;vertical-align:middle}
+.doc td,.doc th{border:1px solid #000;padding:4px 6px;font:inherit;color:#000;text-align:center;vertical-align:middle;white-space:normal;overflow-wrap:break-word;word-wrap:break-word;line-height:1.3}
+.doc .w2{width:46%}.doc .w3{width:27%}
 .doc td.l{text-align:left}.doc th.b{font-weight:bold}
 .doc .kop{display:flex;gap:16px;align-items:center;justify-content:center;text-align:center;padding:0 8px;line-height:1.22}
 .doc .kop img{height:106px;width:auto;object-fit:contain;flex-shrink:0}
@@ -64,13 +84,13 @@ button.s{background:none;border:0;color:var(--no);cursor:pointer;font:inherit;pa
 .doc .es img{width:62px;height:62px;object-fit:contain;flex-shrink:0}
 .doc .es-t{flex:1;line-height:1.35}
 .doc .gr td{background:#d9d9d9}.doc .mt{margin-top:-1px}
-@media print{@page{size:A4;margin:12mm}header,.np,#err{display:none!important}body{background:#fff}main{margin:0;padding:0;max-width:none}.doc{border:0;padding:0;margin:0;page-break-after:always}}
+@media print{@page{size:A4;margin:12mm}header,.np,#err{display:none!important}body{background:#fff;background-image:none}main{margin:0;padding:0;max-width:none}.doc{border:0;padding:0;margin:0;page-break-after:always}}
 </style></head>
 <body>
-<header><h1>Kalkulator Angka Kredit JF Guru</h1><nav id="nav"></nav></header>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="11" stroke="#0d0d0d" stroke-width="2.2" stroke-dasharray="1.8 2.8"/><circle cx="16" cy="16" r="7" stroke="#f25c05" stroke-width="1.8" stroke-dasharray="1.4 2.4"/><circle cx="16" cy="16" r="2.2" fill="#0d0d0d"/></svg><h1>Kalkulator AK <span>JF Guru</span></h1></div><nav id="nav"></nav></header>
 <main>
 <p id="err"></p>
-<form id="login" class="c" style="max-width:360px"><label>PIN akses</label><input id="pin" type="password" required><p></p><button class="b">Masuk</button></form>
+<form id="login" class="c"><h2>Masuk ke Aplikasi</h2><p class="subt">Kalkulator Angka Kredit & PAK Konversi JF Guru</p><label>PIN akses</label><input id="pin" type="password" placeholder="Masukkan PIN" required><button class="b">Masuk →</button></form>
 <div id="app" class="hide">
 <section id="t-dash"></section><section id="t-peg" class="hide"></section><section id="t-pak" class="hide"></section>
 <section id="t-ref" class="hide"></section><section id="t-cfg" class="hide"></section>
@@ -171,7 +191,7 @@ function peg(){
  <div><label>Tahun mulai PAK Konversi</label><input id="p-mulaiTahun" type="number" value="2023"></div></div>
  <p id="konv-info" class="hint"></p></div>
  <p><button class="b" onclick="saveP()">Simpan pegawai</button> <button class="b au" onclick="eid='';peg()">Kosongkan form</button></p></div>
- <div class="c tw"><table><tr><th>NIP<th>Nama<th>Jenjang<th>Pangkat<th>AK Konvensional<th>AK Awal (Integrasi)<th>Sejak<th></tr>${D.Pegawai.map(p=>`<tr><td>${h(p.nip)}<td>${h(p.nama)}<td>${h(p.jenjang)}<td>${h(p.pangkat)}<td>${p.akKonvensional!==''&&p.akKonvensional!=null?n3(p.akKonvensional):'-'}<td>${n3(p.akIntegrasi||0)}<td>${h(p.mulaiTahun)}<td><button class="s" style="color:var(--dk)" onclick="editP('${p.id}')">Ubah</button><button class="s" onclick="del(this,'Pegawai','${p.id}')">Hapus</button>`).join('')}</table></div>`;pang(undefined,true);}
+ <div class="c tw"><table><tr><th>NIP<th>Nama<th>Jenjang<th>Pangkat<th>AK Konvensional<th>AK Awal (Integrasi)<th>Sejak<th></tr>${D.Pegawai.map(p=>`<tr><td>${h(p.nip)}<td>${h(p.nama)}<td>${h(p.jenjang)}<td>${h(p.pangkat)}<td>${p.akKonvensional!==''&&p.akKonvensional!=null?n3(p.akKonvensional):'-'}<td>${n3(p.akIntegrasi||0)}<td>${h(p.mulaiTahun)}<td><button class="s" style="color:var(--ink)" onclick="editP('${p.id}')">Ubah</button><button class="s" onclick="del(this,'Pegawai','${p.id}')">Hapus</button>`).join('')}</table></div>`;pang(undefined,true);}
 function pang(v,keepInt){
  const j=J[$('#p-jenjang').value];
  $('#p-pangkat').innerHTML=j.p.map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('');
@@ -214,7 +234,7 @@ function pak(){
  <div><label>Dari bulan (1-12)</label><input id="n-m1" type="number" min="1" max="12" value="${q*3-2}"></div><div><label>Sampai bulan (1-12)</label><input id="n-m2" type="number" min="1" max="12" value="${q*3}"></div>
  <div><label>Predikat kinerja</label><select id="n-p">${Object.keys(PR).map(x=>`<option${x=='Baik'?' selected':''}>${x}</option>`).join('')}</select></div></div>
  <p style="margin-bottom:0"><button class="b" onclick="addN()">Tambah penilaian (PAK Konversi)</button> <button class="b au" onclick="addI()">Tambah AK peningkatan ijazah (bulan = Sampai bulan)</button></p></div></div>
- <div class="c tw np"><table><tr><th>Tahun<th>Periode<th>Keterangan<th>AK<th></tr>${all.map(n=>`<tr style="${+n.tahun<+p.mulaiTahun?'opacity:.45':''}${n.id==per?';font-weight:700':''}"><td>${h(n.tahun)}<td>${mp(+n.bulanMulai,+n.bulanSelesai)}<td>${h(n.predikat||n.catatan)}<td>${n3(r.ak(n))}<td>${PR[n.predikat]?`<button class="s" style="color:var(--dk)" onclick="per='${n.id}';pak()">Cetak periode ini</button>`:''}<button class="s" onclick="del(this,'Penilaian','${n.id}')">Hapus</button>`).join('')}</table></div>
+ <div class="c tw np"><table><tr><th>Tahun<th>Periode<th>Keterangan<th>AK<th></tr>${all.map(n=>`<tr style="${+n.tahun<+p.mulaiTahun?'opacity:.45':''}${n.id==per?';font-weight:700':''}"><td>${h(n.tahun)}<td>${mp(+n.bulanMulai,+n.bulanSelesai)}<td>${h(n.predikat||n.catatan)}<td>${n3(r.ak(n))}<td>${PR[n.predikat]?`<button class="s" style="color:var(--ink)" onclick="per='${n.id}';pak()">Cetak periode ini</button>`:''}<button class="s" onclick="del(this,'Penilaian','${n.id}')">Hapus</button>`).join('')}</table></div>
  ${pr?`<div class="c np"><b>${h(p.nama)}: AK kumulatif ${n3(r.total)}${r.need==null?'':' dari kebutuhan '+n3(r.need)+' ('+r.jenis+')'}</b><p>${r.need==null?'<span class="tag">Sudah di pangkat/jenjang tertinggi</span>':t(r.akOk,'AK terpenuhi')+t(r.pBaik,'predikat minimal Baik '+r.N+' tahun terakhir')+(r.jenis=='KP'?t(r.masa,'minimal 2 tahun di pangkat'):'')}</p>
  <p style="color:var(--mut)">${r.jenis=='KP'?'Kelebihan AK dibawa ke KP berikutnya dalam jenjang yang sama. Jika KP bersamaan dengan KJ, lakukan KJ lebih dulu.':'Cek manual: tersedia kebutuhan jabatan dan lulus uji kompetensi. Kelebihan AK tidak dibawa (pakai habis).'}</p>
  <div class="g"><div><label>Nomor dokumen pertama (dokumen 2 dan 3 otomatis +1 dan +2)</label><input id="d-no" type="number" value="${cfg().noAwal}" onchange="docs()"></div><div><label>Tanggal penetapan</label><input id="d-tgl" type="date" value="${new Date().toISOString().slice(0,10)}" onchange="docs()"></div></div>
@@ -243,7 +263,7 @@ function docs(){
  <table class="mt"><tr><th colspan="4" class="b">KONVERSI PREDIKAT KINERJA KE ANGKA KREDIT<tr><th colspan="2">Hasil Penilaian Kinerja<th rowspan="2">Koefisien per tahun<th>Angka Kredit yang didapat<tr><th>PREDIKAT<th>PROSENTASE<th>(Kolom 2 x kolom 3)<tr class="gr"><td>1<td>2<td>3<td>4
  ${r.kvBaru.map(n=>`<tr><td>${h(n.predikat)}<td>${pct(n)}<td>${koef}<td>${n3(r.ak(n))}`).join('')}</table>${foot}</div>`;
  const d2=`<div class="doc">${kop(1,'AKUMULASI ANGKA KREDIT')}${ip('Periode')}${ident('I KETERANGAN PERORANGAN')}
- <table class="mt"><tr><th colspan="6" class="b">HASIL PENILAIAN ANGKA KREDIT<tr><th colspan="3">HASIL PENILAIAN KINERJA<th rowspan="2">KOEFISIEN PER TAHUN<th rowspan="2">ANGKA KREDIT YANG DIDAPAT<tr><th>TAHUN<th>PERIODIK (BULAN)<th>PREDIKAT<tr class="gr"><td>1<td>2<td>3<td>4<td>5<td>6
+ <table class="mt"><tr><th colspan="6" class="b">HASIL PENILAIAN ANGKA KREDIT<tr><th colspan="4">HASIL PENILAIAN KINERJA<th rowspan="2">KOEFISIEN PER TAHUN<th rowspan="2">ANGKA KREDIT YANG DIDAPAT<tr><th>TAHUN<th>PERIODIK (BULAN)<th>PREDIKAT<th>PROSENTASE<tr class="gr"><td>1<td>2<td>3<td>4<td>5<td>6
  <tr><td>${(+p.mulaiTahun||0)-1}<td>s.d Desember<td>${h(ketAwal)}<td>-<td>-<td>${n3(r.dasar)}
  ${r.rows.map(n=>+n.akIjazah?`<tr><td>${h(n.tahun)}<td>${BLN[+n.bulanSelesai]}<td>Peningkatan pendidikan<td>-<td>-<td>${n3(r.ak(n))}`:`<tr><td>${h(n.tahun)}<td>${mp(+n.bulanMulai,+n.bulanSelesai)}<td>${h(n.predikat)}<td>${pct(n)}<td>${koef}<td>${n3(r.ak(n))}`).join('')}
  <tr><td colspan="5">JUMLAH ANGKA KREDIT YANG DIPEROLEH<td>${n3(r.total)}</table>${foot}</div>`;
@@ -265,7 +285,7 @@ function docs(){
  ${row(1,'AK DASAR YANG DIBERIKAN','-','-','-')}${row(2,'AK JF LAMA','-','-','-')}${row(3,'AK PENYESUAIAN/ PENYETARAAN','-','-','-')}
  ${row(4,'AK KONVERSI',n3(r.lamaK),n3(r.baruK),n3(r.lamaK+r.baruK),h(ketK))}${row(5,'AK YANG DIPEROLEH DARI PENINGKATAN PENDIDIKAN',v3(r.ijzL),v3(r.ijzB),v3(r.ijzL+r.ijzB))}${row(6,'AK YANG DIPEROLEH DARI KENAIKAN PANGKAT LUAR BIASA','-','-','-')}
  <tr><td colspan="2">JUMLAH ANGKA KREDIT KUMULATIF<td>${n3(r.lamaK+r.ijzL)}<td>${n3(r.baruK+r.ijzB)}<td>${n3(r.total)}<td>-</table>
- <table class="mt"><tr><th>KETERANGAN<th>PANGKAT<th>JENJANG JABATAN
+ <table class="mt"><tr><th class="w2">KETERANGAN<th class="w3">PANGKAT<th class="w3">JENJANG JABATAN
  <tr><td class="l">ANGKA KREDIT MINIMAL YANG HARUS DIPENUHI UNTUK KENAIKAN PANGKAT/ JENJANG<td>${r.need==null?'-':n3(r.need)}<td>${r.j.kj==null?'-':n3(r.j.kj)}
  <tr><td class="l">${lblP}<td rowspan="2">${sg(sP)}<td rowspan="2">${sg(sJ)}<tr><td class="l">${lblJ}
  <tr><td colspan="3" class="l">${st}</table>${foot}</div>`;
