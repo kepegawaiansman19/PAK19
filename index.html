@@ -38,9 +38,9 @@ main{max-width:1120px;margin:24px auto 48px;padding:0 18px}
 .sum-box.tot b{color:#ff8a47}
 table{width:100%;border-collapse:collapse}
 th,td{padding:11px 10px;border-bottom:1px solid #efedea;text-align:left;vertical-align:middle;font-size:13.5px}
-tr:last-child td{border-bottom:0}
+.tw tr:last-child td{border-bottom:0}
 th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600;background:#faf9f7}
-tbody tr:hover td{background:#fcfbfa}
+.tw tbody tr:hover td{background:#fcfbfa}
 .tw{overflow-x:auto}
 input,select,textarea{width:100%;padding:9px 11px;border:1px solid #dedcd7;border-radius:8px;font:inherit;font-size:14px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
 input[readonly]{background:#f3f2ef;color:var(--mut)}
@@ -68,6 +68,7 @@ button.s:hover{background:var(--no-bg)}
 .doc{background:#fff;color:#000;font:12px/1.35 'Times New Roman',Times,serif;padding:24px 28px;margin-bottom:14px;border:1px solid var(--ln)}
 .doc table{border-collapse:collapse;width:100%}
 .doc td,.doc th{border:1px solid #000;padding:4px 6px;font:inherit;color:#000;text-align:center;vertical-align:middle;white-space:normal;overflow-wrap:break-word;word-wrap:break-word;line-height:1.3}
+.doc tr:last-child td,.doc tr:last-child th{border-bottom:1px solid #000}
 .doc .w2{width:46%}.doc .w3{width:27%}
 .doc td.l{text-align:left}.doc th.b{font-weight:bold}
 .doc .kop{display:flex;gap:16px;align-items:center;justify-content:center;text-align:center;padding:0 8px;line-height:1.22}
@@ -253,8 +254,8 @@ function docs(){
  const tteSrc=(c.logoTte||'').trim()||DEFAULT_LOGO_TTE;
  const kop=(i,ti)=>`<div class="kop"><img src="${h(logoSrc)}" alt="Logo Jawa Barat"><div class="kt"><span class="k1">${h(c.kop1)}</span><span class="k2">${h(c.kop2)}</span><span class="k3">${h(c.kop3).replace(/\n/g,'<br>')}</span></div></div><hr class="kh"><div class="ct">${ti}<br>NOMOR: ${h(no(i))}</div>`;
  const ip=l=>`<div class="ip"><span>Instansi: ${h(c.instansi)}</span><span>${l}: ${per}</span></div>`;
- const g=[['NAMA',p.nama],['NIP',p.nip],['NOMOR SERI KARPEG',p.karpeg],['TEMPAT/TGL. LAHIR',p.ttl],['JENIS KELAMIN',p.jk],['PANGKAT/GOLONGAN RUANG/TMT',`${GOL[p.pangkat].toUpperCase()}/${p.pangkat}/${dmy(p.tmtPangkat)}`],['JABATAN/TMT',`${c.jf} ${p.jenjang}`.toUpperCase()+'/'+dmy(p.tmtJabatan)],['UNIT KERJA',p.unit],['INSTANSI',c.instansi]];
- const ident=ti=>`<table><tr><th colspan="3" class="b">${ti}</tr>${g.map(([k,v],i)=>`<tr><td style="width:28px">${i+1}<td class="l" style="width:34%">${k}<td class="l">: ${h(String(v).toUpperCase())}`).join('')}</table>`;
+ const g=[['NAMA',p.nama,1],['NIP',p.nip],['NOMOR SERI KARPEG',p.karpeg],['TEMPAT/TGL. LAHIR',p.ttl],['JENIS KELAMIN',p.jk],['PANGKAT/GOLONGAN RUANG/TMT',`${GOL[p.pangkat].toUpperCase()}/${p.pangkat}/${dmy(p.tmtPangkat)}`,1],['JABATAN/TMT',`${c.jf} ${p.jenjang}`.toUpperCase()+'/'+dmy(p.tmtJabatan)],['UNIT KERJA',p.unit],['INSTANSI',c.instansi]];
+ const ident=ti=>`<table><tr><th colspan="3" class="b">${ti}</tr>${g.map(([k,v,keep],i)=>`<tr><td style="width:28px">${i+1}<td class="l" style="width:34%">${k}<td class="l">: ${h(keep?String(v??''):String(v??'').toUpperCase())}`).join('')}</table>`;
  const foot=`<div class="ft"><div><b>ASLI</b> Penetapan Angka Kredit untuk:<br>${h(p.nama)}<br><br>Tembusan disampaikan kepada:<ol>${c.tembusan.split('\n').filter(Boolean).map(x=>`<li>${h(x)}`).join('')}</ol></div>
  <div class="sg">Ditetapkan di ${h(c.tempat)}<br>Pada tanggal ${tgl($('#d-tgl').value)}<br>Pejabat Penilai Kinerja<br>${h(c.pjJabatan)}<div class="es"><img src="${h(tteSrc)}" alt="Logo TTE"><div class="es-t">Ditandatangani secara elektronik oleh :<br>${h(c.pjTtd)}<br><br>${h(c.pjNama)}<br>${h(c.pjPangkat)}</div></div></div></div>`;
  const pct=n=>PR[n.predikat]+'%',koef=n3(r.j.k);
