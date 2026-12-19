@@ -1,1 +1,221 @@
-const API_URL='https://script.google.com/macros/s/AKfycbzY0qzD1D9B5O88sMW5lUkZrUL4lL4jNyEvE6cRcnWU9N7E876UFULXwyrgpZhzYhkn/exec'
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalkulator Angka Kredit JF Guru</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eeedf3;--ink:#1b1230;--mut:#6a6382;--ac:#fbba18;--dk:#2b1744;--ok:#16794f;--no:#b4380f;--ln:#d9d5e3}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--dk);padding:18px 24px 0}
+header h1{margin:0 0 10px;font-size:24px;font-weight:800;color:var(--ac);letter-spacing:-.01em}
+nav{display:flex;flex-wrap:wrap}
+nav button{background:none;border:0;color:#c9bfe0;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:#fff;border-color:var(--ac)}
+main{max-width:1100px;margin:20px auto;padding:0 16px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.c{background:#fff;border:1px solid var(--ln);border-radius:4px;padding:16px;margin-bottom:14px}
+.st{border-left:5px solid var(--ac)}
+.st b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+.st span{color:var(--mut)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.tw{overflow-x:auto}
+input,select,textarea{width:100%;padding:8px;border:1px solid var(--ln);border-radius:4px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--dk);outline-offset:1px}
+label{font-size:13px;font-weight:600;color:var(--mut)}
+button.b{background:var(--dk);color:#fff;border:0;border-radius:4px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+button.b.au{background:var(--ac);color:var(--ink)}
+button.s{background:none;border:0;color:var(--no);cursor:pointer;font:inherit;padding:0 6px}
+.bar{height:10px;background:#e3dfee;border-radius:2px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:var(--ac)}
+.tag{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border-radius:3px;font-size:13px;font-weight:600;background:#e3dfee}
+.tag.ok{background:#d6efe3;color:var(--ok)}.tag.no{background:#fbe0d3;color:var(--no)}
+.hide{display:none}
+#err{color:var(--no);font-weight:600;min-height:22px}
+/* Dokumen cetak */
+.doc{background:#fff;color:#000;font:12px/1.35 'Times New Roman',Times,serif;padding:24px 28px;margin-bottom:14px;border:1px solid var(--ln)}
+.doc table{border-collapse:collapse;width:100%}
+.doc td,.doc th{border:1px solid #000;padding:3px 6px;font:inherit;color:#000;text-align:center;vertical-align:middle}
+.doc td.l{text-align:left}.doc th.b{font-weight:bold}
+.doc .kop{display:flex;gap:14px;align-items:center;justify-content:center;text-align:center;font-size:13px}
+.doc .kop img{height:78px}.doc .kop big{font-size:21px;font-weight:bold}
+.doc .kh{border:0;border-top:3px double #000;margin:6px 0}
+.doc .ct{text-align:center;margin:8px 0}.doc .ip{display:flex;justify-content:space-between;margin:6px 0}
+.doc .ft{display:flex;justify-content:space-between;gap:20px;margin-top:16px}.doc .sg{min-width:260px}
+.doc ol{margin:2px 0;padding-left:18px}
+.doc .es{border:1.5px solid #000;border-radius:9px;padding:8px 10px;margin-top:8px;font:11px Arial,sans-serif}
+.doc .gr td{background:#d9d9d9}.doc .mt{margin-top:-1px}
+@media print{@page{size:A4;margin:12mm}header,.np,#err{display:none!important}body{background:#fff}main{margin:0;padding:0;max-width:none}.doc{border:0;padding:0;margin:0;page-break-after:always}}
+</style></head>
+<body>
+<header><h1>Kalkulator Angka Kredit JF Guru</h1><nav id="nav"></nav></header>
+<main>
+<p id="err"></p>
+<form id="login" class="c" style="max-width:360px"><label>PIN akses</label><input id="pin" type="password" required><p></p><button class="b">Masuk</button></form>
+<div id="app" class="hide">
+<section id="t-dash"></section><section id="t-peg" class="hide"></section><section id="t-pak" class="hide"></section>
+<section id="t-ref" class="hide"></section><section id="t-cfg" class="hide"></section>
+</div></main>
+<script>
+// Kosongkan jika dijalankan dari Apps Script. Isi URL /exec jika file ini di-host di GitHub Pages.
+const API_URL='https://script.google.com/macros/s/AKfycbzY0qzD1D9B5O88sMW5lUkZrUL4lL4jNyEvE6cRcnWU9N7E876UFULXwyrgpZhzYhkn/exec';
+const J={'Ahli Pertama':{k:12.5,p:['III/a','III/b'],kp:50,kj:100,d:100},
+'Ahli Muda':{k:25,p:['III/c','III/d'],kp:100,kj:200,d:200},
+'Ahli Madya':{k:37.5,p:['IV/a','IV/b','IV/c'],kp:150,kj:450,d:400},
+'Ahli Utama':{k:50,p:['IV/d','IV/e'],kp:200,kj:null,d:850},
+'Pemula':{k:3.75,p:['II/a'],kp:15,kj:15},
+'Terampil':{k:5,p:['II/b','II/c','II/d'],kp:20,kj:60},
+'Mahir':{k:12.5,p:['III/a','III/b'],kp:50,kj:100},
+'Penyelia':{k:25,p:['III/c','III/d'],kp:100,kj:null}};
+const NEXT={'Ahli Pertama':'Ahli Muda','Ahli Muda':'Ahli Madya','Ahli Madya':'Ahli Utama','Pemula':'Terampil','Terampil':'Mahir','Mahir':'Penyelia'};
+const PR={'Sangat Baik':150,'Baik':100,'Butuh Perbaikan':75,'Kurang':50,'Sangat Kurang':25};
+// Nama pangkat resmi. Ubah di sini jika instansi memakai penamaan lain.
+const GOL={'II/a':'Pengatur Muda','II/b':'Pengatur Muda Tk.I','II/c':'Pengatur','II/d':'Pengatur Tk.I','III/a':'Penata Muda','III/b':'Penata Muda Tk.I','III/c':'Penata','III/d':'Penata Tk.I','IV/a':'Pembina','IV/b':'Pembina Tk.I','IV/c':'Pembina Utama Muda','IV/d':'Pembina Utama Madya','IV/e':'Pembina Utama'};
+const BLN=['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const TW=[['Triwulan I (Jan-Mar)',1,3],['Triwulan II (Apr-Jun)',4,6],['Triwulan III (Jul-Sep)',7,9],['Triwulan IV (Okt-Des)',10,12],['Tahunan (Jan-Des)',1,12]];
+const TABS=[['dash','Dasbor'],['peg','Data pegawai'],['pak','Penilaian dan PAK'],['ref','Referensi'],['cfg','Pengaturan']];
+const CF0={kop1:'PEMERINTAH DAERAH PROVINSI JAWA BARAT',kop2:'DINAS PENDIDIKAN',kop3:'Jalan Dr. Radjiman No. 6 Telp. (022) 4264813 Fax. (022) 4264881\nWebsite : disdik.jabarprov.go.id\ne-mail: disdik@jabarprov.go.id/sekretariatdisdikjabar@gmail.com\nBANDUNG - 40171',logo:'',instansi:'Pemerintah Provinsi Jawa Barat',jf:'Guru',noAwal:'1',noSuffix:'KPG.03.03/NAMASEKOLAH/CDPW.XI/06/2026',tempat:'Bandung',pjJabatan:'',pjTtd:'',pjNama:'',pjPangkat:'',
+tembusan:'Yth. Pimpinan Instansi Pembina Jabatan Fungsional yang bersangkutan;\nYth. Kepala Badan Kepegawaian Negara/Kepala Kantor Regional III BKN;\nYth. Sekretaris Daerah Provinsi Jawa Barat;\nYth. Kepala Dinas Pendidikan Provinsi Jawa Barat;\nYth. Sekretariat Tim Penilai Kinerja PNS Pemerintah Provinsi Jawa Barat.'};
+const CF=[['kop1','Kop baris 1'],['kop2','Kop baris 2 (nama dinas)'],['kop3','Kop alamat (satu baris per baris)','t'],['logo','URL logo (opsional)'],['instansi','Instansi'],['jf','Nama jabatan fungsional (mis. Guru)'],['noAwal','Nomor dokumen berikutnya','number'],['noSuffix','Akhiran nomor dokumen'],['tempat','Tempat penetapan'],['pjJabatan','Jabatan pejabat penilai (teks di atas tanda tangan)'],['pjTtd','Jabatan pada kotak tanda tangan elektronik'],['pjNama','Nama pejabat penilai'],['pjPangkat','Pangkat pejabat penilai'],['tembusan','Tembusan (satu baris per tembusan)','t']];
+let PIN='',D={Pegawai:[],Penilaian:[],PAK:[],Pengaturan:[]},sel='',per='',eid='',cur='dash';
+const $=s=>document.querySelector(s),f=n=>Math.round(n*1000)/1000;
+const h=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const t=(ok,s)=>`<span class="tag ${ok?'ok':'no'}">${ok?'Ya':'Belum'}: ${s}</span>`;
+const n3=x=>(+x).toLocaleString('id-ID',{minimumFractionDigits:3,maximumFractionDigits:3});
+const v3=x=>x?n3(x):'-',sg=x=>x==null?'-':x<0?'('+n3(-x)+')':n3(x);
+const dmy=s=>s?s.split('-').reverse().join('-'):'',mp=(a,b)=>a==b?BLN[a]:`${BLN[a]} s.d ${BLN[b]}`;
+const pn=(y,a,b)=>`01-${String(a).padStart(2,'0')}-${y} s.d ${new Date(y,b,0).getDate()}-${String(b).padStart(2,'0')}-${y}`;
+const tgl=d=>{const[y,m,x]=d.split('-');return`${x} ${BLN[+m]} ${y}`};
+const msg=m=>$('#err').textContent=m;
+const cfg=()=>({...CF0,...(D.Pengaturan[0]?JSON.parse(D.Pengaturan[0].data):{})});
+
+function call(fn,...args){return new Promise((res,rej)=>{
+ const req={fn,args,pin:PIN},done=r=>r.ok?res(r.data):rej(new Error(r.error));
+ if(window.google&&google.script&&google.script.run)google.script.run.withSuccessHandler(done).withFailureHandler(rej).api(req);
+ else fetch(API_URL,{method:'POST',body:JSON.stringify(req)}).then(r=>r.json()).then(done).catch(rej);});}
+async function run(...a){try{await call(...a);D=await call('all');render();msg('Tersimpan.')}catch(e){msg(e.message)}}
+function del(b,n,id){if(!b.dataset.s){b.dataset.s=1;b.textContent='Yakin hapus?';return}run('del',n,id)}
+$('#login').onsubmit=async e=>{e.preventDefault();PIN=$('#pin').value;
+ try{D=await call('all');$('#login').classList.add('hide');$('#app').classList.remove('hide');msg('');render()}catch(x){msg(x.message)}};
+
+// Inti perhitungan: AK = (bulan periode / 12) x % predikat x koefisien jenjang. pr = periode yang dicetak.
+const K=n=>+n.tahun*100+(+n.bulanSelesai||0);
+function hitung(p,pr){
+ const j=J[p.jenjang];if(!j)return null;
+ const k0=pr?+pr.tahun*100+(+pr.bulanMulai):0,k1=pr?K(pr):1e9;
+ const rows=D.Penilaian.filter(n=>n.nip==p.nip&&+n.tahun>=(+p.mulaiTahun||0)&&K(n)<=k1).sort((a,b)=>K(a)-K(b));
+ const ak=n=>+n.akIjazah||(PR[n.predikat]?(n.bulanSelesai-n.bulanMulai+1)/12*PR[n.predikat]/100*j.k:0);
+ const baru=n=>!!pr&&+n.tahun*100+(+n.bulanMulai)>=k0,sum=a=>a.reduce((s,n)=>s+ak(n),0);
+ const ijz=rows.filter(n=>+n.akIjazah),kv=rows.filter(n=>!+n.akIjazah),dasar=+p.akIntegrasi||0;
+ const lamaK=dasar+sum(kv.filter(n=>!baru(n))),baruK=sum(kv.filter(baru)),ijzL=sum(ijz.filter(n=>!baru(n))),ijzB=sum(ijz.filter(baru));
+ const total=lamaK+baruK+ijzL+ijzB,idx=j.p.indexOf(p.pangkat),last=idx==j.p.length-1,jenis=last?'KJ':'KP';
+ const need=last?j.kj:j.kp*(idx+1),N=last?1:2,maxT=Math.max(0,...rows.map(n=>+n.tahun));
+ const rec=rows.filter(n=>PR[n.predikat]&&+n.tahun>maxT-N),pBaik=rec.length>0&&rec.every(n=>PR[n.predikat]>=100);
+ const masa=last||(Date.now()-new Date(p.tmtPangkat))/31557600000>=2,akOk=need!=null&&total>=need;
+ return{j,jenis,need,N,total,dasar,lamaK,baruK,ijzL,ijzB,rows,ak,kvBaru:kv.filter(baru),akOk,pBaik,masa,layak:akOk&&pBaik&&masa,
+  pct:need?Math.min(100,total/need*100):100,next:last?NEXT[p.jenjang]:j.p[idx+1]};}
+function ctx(){const p=D.Pegawai.find(x=>x.nip==sel)||D.Pegawai[0];if(!p)return{};sel=p.nip;
+ const ns=D.Penilaian.filter(n=>n.nip==p.nip&&PR[n.predikat]).sort((a,b)=>K(a)-K(b)),pr=ns.find(n=>n.id==per)||ns[ns.length-1];
+ per=pr?pr.id:'';return{p,pr,ns,r:hitung(p,pr)}}
+
+function tab(k){cur=k;TABS.forEach(([x],i)=>{$('#t-'+x).classList.toggle('hide',x!=k);$('#nav').children[i].classList.toggle('on',x==k)})}
+$('#nav').innerHTML=TABS.map(([k,v])=>`<button onclick="tab('${k}')">${v}</button>`).join('');
+function render(){dash();peg();pak();ref();cfgTab();tab(cur)}
+
+function dash(){
+ const R=D.Pegawai.map(p=>({p,r:hitung(p)})).filter(x=>x.r);
+ const kp=R.filter(x=>x.r.layak&&x.r.jenis=='KP').length,kj=R.filter(x=>x.r.layak&&x.r.jenis=='KJ').length;
+ const per=Object.keys(J).map(k=>[k,D.Pegawai.filter(p=>p.jenjang==k).length]).filter(x=>x[1]),mx=Math.max(1,...per.map(x=>x[1]));
+ $('#t-dash').innerHTML=`<div class="g">${[['Pegawai terdata',D.Pegawai.length],['Layak diusulkan KP',kp],['Layak diusulkan KJ',kj],['PAK tersimpan',D.PAK.length]]
+ .map(([a,b])=>`<div class="c st"><b>${b}</b><span>${a}</span></div>`).join('')}</div>
+ <div class="c"><b>Sebaran jenjang</b>${per.map(([k,n])=>`<div style="display:flex;gap:10px;align-items:center;margin-top:8px"><span style="width:110px">${k}</span><div class="bar" style="flex:1"><i style="width:${n/mx*100}%"></i></div><b>${n}</b></div>`).join('')||'<p>Belum ada data.</p>'}</div>
+ <div class="c tw"><table><tr><th>Pegawai<th>Jenjang, pangkat<th>AK / kebutuhan<th>Progres<th>Status</tr>${R.map(({p,r})=>`<tr><td><b>${h(p.nama)}</b><br>${h(p.nip)}<td>${h(p.jenjang)}, ${h(p.pangkat)}<td>${n3(r.total)} / ${r.need??'-'}<td><div class="bar"><i style="width:${r.pct}%"></i></div><td>${r.need==null?'<span class="tag">Puncak</span>':t(r.layak,(r.layak?'layak ':'syarat ')+r.jenis)}`).join('')}</table></div>`;}
+
+function peg(){
+ const o=a=>a.map(x=>`<option>${x}</option>`).join('');
+ $('#t-peg').innerHTML=`<div class="c"><b>Input atau ubah data pegawai</b><div class="g" style="margin-top:10px">
+ <div><label>NIP</label><input id="p-nip"></div><div><label>Nama (dengan gelar)</label><input id="p-nama"></div>
+ <div><label>Nomor seri Karpeg</label><input id="p-karpeg"></div><div><label>Tempat/tanggal lahir (mis. Garut/24-01-1975)</label><input id="p-ttl"></div>
+ <div><label>Jenis kelamin</label><select id="p-jk">${o(['LAKI-LAKI','PEREMPUAN'])}</select></div>
+ <div><label>Jenjang</label><select id="p-jenjang" onchange="pang()">${o(Object.keys(J))}</select></div>
+ <div><label>Pangkat/golongan ruang</label><select id="p-pangkat"></select></div>
+ <div><label>TMT pangkat</label><input id="p-tmtPangkat" type="date"></div><div><label>TMT jabatan</label><input id="p-tmtJabatan" type="date"></div>
+ <div><label>Unit kerja (lengkap)</label><input id="p-unit"></div>
+ <div><label>AK konvensional (opsional, Ahli saja)</label><input id="p-konv" type="number" step="any" oninput="konv()"></div>
+ <div><label>AK awal hasil integrasi</label><input id="p-akIntegrasi" type="number" step="any" value="0"></div>
+ <div><label>Hitung penilaian sejak tahun</label><input id="p-mulaiTahun" type="number" value="2023"></div></div>
+ <p><button class="b" onclick="saveP()">Simpan pegawai</button> <button class="b au" onclick="eid='';peg()">Kosongkan form</button></p></div>
+ <div class="c tw"><table><tr><th>NIP<th>Nama<th>Jenjang<th>Pangkat<th>AK awal<th>Sejak<th></tr>${D.Pegawai.map(p=>`<tr><td>${h(p.nip)}<td>${h(p.nama)}<td>${h(p.jenjang)}<td>${h(p.pangkat)}<td>${h(p.akIntegrasi)}<td>${h(p.mulaiTahun)}<td><button class="s" style="color:var(--dk)" onclick="editP('${p.id}')">Ubah</button><button class="s" onclick="del(this,'Pegawai','${p.id}')">Hapus</button>`).join('')}</table></div>`;pang();}
+function pang(v){$('#p-pangkat').innerHTML=J[$('#p-jenjang').value].p.map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('')}
+function konv(){const v=$('#p-konv').value,d=J[$('#p-jenjang').value].d;if(v!==''&&d!=null)$('#p-akIntegrasi').value=f(v-d)}
+const PF=['nip','nama','karpeg','ttl','jk','jenjang','tmtPangkat','tmtJabatan','unit','akIntegrasi','mulaiTahun'];
+function editP(id){const p=D.Pegawai.find(x=>x.id==id);eid=id;PF.forEach(k=>$('#p-'+k).value=p[k]);pang(p.pangkat);tab('peg');scrollTo(0,0)}
+function saveP(){const o={id:eid};[...PF,'pangkat'].forEach(k=>o[k]=$('#p-'+k).value);
+ if(!o.nip||!o.nama)return msg('NIP dan nama wajib diisi.');eid='';run('save','Pegawai',o)}
+
+function pak(){
+ const{p,pr,r}=ctx();
+ if(!p){$('#t-pak').innerHTML='<div class="c">Belum ada pegawai. Tambahkan dulu di tab Data pegawai.</div>';return}
+ const q=Math.ceil((new Date().getMonth()+1)/3),all=D.Penilaian.filter(n=>n.nip==p.nip).sort((a,b)=>K(a)-K(b));
+ $('#t-pak').innerHTML=`<div class="c np"><label>Pegawai</label><select onchange="sel=this.value;per='';pak()">${D.Pegawai.map(x=>`<option value="${h(x.nip)}"${x.nip==sel?' selected':''}>${h(x.nama)} (${h(x.nip)})</option>`).join('')}</select>
+ <div class="g" style="margin-top:12px"><div><label>Tahun</label><input id="n-t" type="number" value="${new Date().getFullYear()}"></div>
+ <div><label>Periode</label><select onchange="const v=this.value.split(',');$('#n-m1').value=v[0];$('#n-m2').value=v[1]">${TW.map((x,i)=>`<option value="${x[1]},${x[2]}"${i==q-1?' selected':''}>${x[0]}</option>`).join('')}</select></div>
+ <div><label>Dari bulan (1-12)</label><input id="n-m1" type="number" min="1" max="12" value="${q*3-2}"></div><div><label>Sampai bulan (1-12)</label><input id="n-m2" type="number" min="1" max="12" value="${q*3}"></div>
+ <div><label>Predikat kinerja</label><select id="n-p">${Object.keys(PR).map(x=>`<option${x=='Baik'?' selected':''}>${x}</option>`).join('')}</select></div></div>
+ <p><button class="b" onclick="addN()">Tambah penilaian</button> <button class="b au" onclick="addI()">Tambah AK peningkatan ijazah (bulan = Sampai bulan)</button></p></div>
+ <div class="c tw np"><table><tr><th>Tahun<th>Periode<th>Keterangan<th>AK<th></tr>${all.map(n=>`<tr style="${+n.tahun<+p.mulaiTahun?'opacity:.45':''}${n.id==per?';font-weight:700':''}"><td>${h(n.tahun)}<td>${mp(+n.bulanMulai,+n.bulanSelesai)}<td>${h(n.predikat||n.catatan)}<td>${n3(r.ak(n))}<td>${PR[n.predikat]?`<button class="s" style="color:var(--dk)" onclick="per='${n.id}';pak()">Cetak periode ini</button>`:''}<button class="s" onclick="del(this,'Penilaian','${n.id}')">Hapus</button>`).join('')}</table></div>
+ ${pr?`<div class="c np"><b>${h(p.nama)}: AK kumulatif ${n3(r.total)}${r.need==null?'':' dari kebutuhan '+n3(r.need)+' ('+r.jenis+')'}</b><p>${r.need==null?'<span class="tag">Sudah di pangkat/jenjang tertinggi</span>':t(r.akOk,'AK terpenuhi')+t(r.pBaik,'predikat minimal Baik '+r.N+' tahun terakhir')+(r.jenis=='KP'?t(r.masa,'minimal 2 tahun di pangkat'):'')}</p>
+ <p style="color:var(--mut)">${r.jenis=='KP'?'Kelebihan AK dibawa ke KP berikutnya dalam jenjang yang sama. Jika KP bersamaan dengan KJ, lakukan KJ lebih dulu.':'Cek manual: tersedia kebutuhan jabatan dan lulus uji kompetensi. Kelebihan AK tidak dibawa (pakai habis).'}</p>
+ <div class="g"><div><label>Nomor dokumen pertama (dokumen 2 dan 3 otomatis +1 dan +2)</label><input id="d-no" type="number" value="${cfg().noAwal}" onchange="docs()"></div><div><label>Tanggal penetapan</label><input id="d-tgl" type="date" value="${new Date().toISOString().slice(0,10)}" onchange="docs()"></div></div>
+ <p><button class="b" onclick="savePAK()">Simpan PAK ke Sheet</button> <button class="b au" onclick="window.print()">Cetak 3 dokumen</button></p></div><div id="docs"></div>`:'<div class="c">Tambahkan penilaian untuk membuat dokumen PAK.</div>'}`;
+ if(pr)docs();}
+function addN(){run('save','Penilaian',{nip:sel,tahun:$('#n-t').value,bulanMulai:$('#n-m1').value,bulanSelesai:$('#n-m2').value,predikat:$('#n-p').value,akIjazah:'',catatan:''})}
+function addI(){const j=J[D.Pegawai.find(x=>x.nip==sel).jenjang],m=$('#n-m2').value;run('save','Penilaian',{nip:sel,tahun:$('#n-t').value,bulanMulai:m,bulanSelesai:m,predikat:'',akIjazah:f(.25*j.kp),catatan:'Peningkatan pendidikan (25% x AK KP)'})}
+async function savePAK(){const{p,r,pr}=ctx(),c=cfg();
+ try{await call('save','PAK',{nip:p.nip,nama:p.nama,tanggal:$('#d-tgl').value,jenis:r.jenis,akKumulatif:f(r.total),kebutuhan:r.need??'',selisih:r.need==null?'':f(r.total-r.need),keterangan:`${pn(pr.tahun,pr.bulanMulai,pr.bulanSelesai)}; nomor ${$('#d-no').value}-${+$('#d-no').value+2}`});
+  c.noAwal=+$('#d-no').value+3;await call('save','Pengaturan',{id:'cfg',data:JSON.stringify(c)});D=await call('all');render();msg('PAK tersimpan. Nomor berikutnya diperbarui.')}catch(e){msg(e.message)}}
+
+// Tiga dokumen sesuai format Dinas Pendidikan Provinsi Jawa Barat
+function docs(){
+ const{p,pr,r}=ctx(),c=cfg(),n0=+$('#d-no').value,no=i=>`${String(n0+i).padStart(4,'0')}/${c.noSuffix}`,per=pn(pr.tahun,pr.bulanMulai,pr.bulanSelesai);
+ const kop=(i,ti)=>`<div class="kop">${c.logo?`<img src="${h(c.logo)}" alt="">`:''}<div><b>${h(c.kop1)}</b><br><big>${h(c.kop2)}</big><br>${h(c.kop3).replace(/\n/g,'<br>')}</div></div><hr class="kh"><div class="ct">${ti}<br>NOMOR: ${h(no(i))}</div>`;
+ const ip=l=>`<div class="ip"><span>Instansi: ${h(c.instansi)}</span><span>${l}: ${per}</span></div>`;
+ const g=[['NAMA',p.nama],['NIP',p.nip],['NOMOR SERI KARPEG',p.karpeg],['TEMPAT/TGL. LAHIR',p.ttl],['JENIS KELAMIN',p.jk],['PANGKAT/GOLONGAN RUANG/TMT',`${GOL[p.pangkat].toUpperCase()}/${p.pangkat}/${dmy(p.tmtPangkat)}`],['JABATAN/TMT',`${c.jf} ${p.jenjang}`.toUpperCase()+'/'+dmy(p.tmtJabatan)],['UNIT KERJA',p.unit],['INSTANSI',c.instansi]];
+ const ident=ti=>`<table><tr><th colspan="3" class="b">${ti}</tr>${g.map(([k,v],i)=>`<tr><td style="width:28px">${i+1}<td class="l" style="width:34%">${k}<td class="l">: ${h(String(v).toUpperCase())}`).join('')}</table>`;
+ const foot=`<div class="ft"><div><b>ASLI</b> Penetapan Angka Kredit untuk:<br>${h(p.nama)}<br><br>Tembusan disampaikan kepada:<ol>${c.tembusan.split('\n').filter(Boolean).map(x=>`<li>${h(x)}`).join('')}</ol></div>
+ <div class="sg">Ditetapkan di ${h(c.tempat)}<br>Pada tanggal ${tgl($('#d-tgl').value)}<br>Pejabat Penilai Kinerja<br>${h(c.pjJabatan)}<div class="es">Ditandatangani secara elektronik oleh :<br>${h(c.pjTtd)}<br><br>${h(c.pjNama)}<br>${h(c.pjPangkat)}</div></div></div>`;
+ const kp=r.rows.filter(n=>!+n.akIjazah),pct=n=>PR[n.predikat]+'%',koef=n3(r.j.k);
+ const d1=`<div class="doc">${kop(0,'KONVERSI PREDIKAT KINERJA KE ANGKA KREDIT')}${ip('Periode')}${ident('PEJABAT FUNGSIONAL YANG DINILAI')}
+ <table class="mt"><tr><th colspan="4" class="b">KONVERSI PREDIKAT KINERJA KE ANGKA KREDIT<tr><th colspan="2">Hasil Penilaian Kinerja<th rowspan="2">Koefisien per tahun<th>Angka Kredit yang didapat<tr><th>PREDIKAT<th>PROSENTASE<th>(Kolom 2 x kolom 3)<tr class="gr"><td>1<td>2<td>3<td>4
+ ${r.kvBaru.map(n=>`<tr><td>${h(n.predikat)}<td>${pct(n)}<td>${koef}<td>${n3(r.ak(n))}`).join('')}</table>${foot}</div>`;
+ const d2=`<div class="doc">${kop(1,'AKUMULASI ANGKA KREDIT')}${ip('Periode')}${ident('I KETERANGAN PERORANGAN')}
+ <table class="mt"><tr><th colspan="6" class="b">HASIL PENILAIAN ANGKA KREDIT<tr><th colspan="3">HASIL PENILAIAN KINERJA<th rowspan="2">KOEFISIEN PER TAHUN<th rowspan="2">ANGKA KREDIT YANG DIDAPAT<tr><th>TAHUN<th>PERIODIK (BULAN)<th>PREDIKAT<tr class="gr"><td>1<td>2<td>3<td>4<td>5<td>6
+ <tr><td>${(+p.mulaiTahun||0)-1}<td>s.d Desember<td>-<td>-<td>-<td>${n3(r.dasar)}
+ ${r.rows.map(n=>+n.akIjazah?`<tr><td>${h(n.tahun)}<td>${BLN[+n.bulanSelesai]}<td>Peningkatan pendidikan<td>-<td>-<td>${n3(r.ak(n))}`:`<tr><td>${h(n.tahun)}<td>${mp(+n.bulanMulai,+n.bulanSelesai)}<td>${h(n.predikat)}<td>${pct(n)}<td>${koef}<td>${n3(r.ak(n))}`).join('')}
+ <tr><td colspan="5">JUMLAH ANGKA KREDIT YANG DIPEROLEH<td>${n3(r.total)}</table>${foot}</div>`;
+ const sP=r.need==null?null:r.total-r.need,sJ=r.j.kj==null?null:r.total-r.j.kj,gn=x=>`${GOL[x].toUpperCase()} (${x})`;
+ const st=r.need==null?'SUDAH BERADA PADA PANGKAT/JENJANG TERTINGGI':r.akOk?`DAPAT DIPERTIMBANGKAN UNTUK KENAIKAN PANGKAT SETINGKAT LEBIH TINGGI MENJADI ${r.jenis=='KJ'?(c.jf+' '+r.next).toUpperCase()+' ':''}PANGKAT/GOLONGAN RUANG ${gn(r.jenis=='KJ'?J[r.next].p[0]:r.j.p[r.j.p.indexOf(p.pangkat)+1])}`:'BELUM DAPAT DIPERTIMBANGKAN UNTUK KENAIKAN PANGKAT/JENJANG KARENA ANGKA KREDIT BELUM MEMENUHI';
+ const row=(i,l,a,b,j)=>`<tr><td>${i}<td class="l">${l}<td>${a}<td>${b}<td>${j}<td>-`;
+ const d3=`<div class="doc">${kop(2,'PENETAPAN ANGKA KREDIT')}${ip('Masa Penilaian')}${ident('I KETERANGAN PERORANGAN')}
+ <table class="mt"><tr><th colspan="6" class="b">HASIL PENILAIAN ANGKA KREDIT<tr><th>II<th>PENETAPAN ANGKA KREDIT<th>LAMA<th>BARU<th>JUMLAH<th>KETERANGAN<tr class="gr"><td>1<td>2<td>3<td>4<td>5<td>6
+ ${row(1,'AK DASAR YANG DIBERIKAN','-','-','-')}${row(2,'AK JF LAMA','-','-','-')}${row(3,'AK PENYESUAIAN/ PENYETARAAN','-','-','-')}
+ ${row(4,'AK KONVERSI',n3(r.lamaK),n3(r.baruK),n3(r.lamaK+r.baruK))}${row(5,'AK YANG DIPEROLEH DARI PENINGKATAN PENDIDIKAN',v3(r.ijzL),v3(r.ijzB),v3(r.ijzL+r.ijzB))}${row(6,'AK YANG DIPEROLEH DARI KENAIKAN PANGKAT LUAR BIASA','-','-','-')}
+ <tr><td colspan="2">JUMLAH ANGKA KREDIT KUMULATIF<td>${n3(r.lamaK+r.ijzL)}<td>${n3(r.baruK+r.ijzB)}<td>${n3(r.total)}<td>-</table>
+ <table class="mt"><tr><th>KETERANGAN<th>PANGKAT<th>JENJANG JABATAN
+ <tr><td class="l">ANGKA KREDIT MINIMAL YANG HARUS DIPENUHI UNTUK KENAIKAN PANGKAT/ JENJANG<td>${r.need==null?'-':n3(r.need)}<td>${r.j.kj==null?'-':n3(r.j.kj)}
+ <tr><td class="l">KELEBIHAN ANGKA KREDIT YANG HARUS DICAPAI UNTUK KENAIKAN PANGKAT<td rowspan="2">${sg(sP)}<td rowspan="2">${sg(sJ)}<tr><td class="l">KELEBIHAN ANGKA KREDIT YANG HARUS DICAPAI UNTUK KENAIKAN JENJANG
+ <tr><td colspan="3" class="l">${st}</table>${foot}</div>`;
+ $('#docs').innerHTML=d1+d2+d3;}
+
+function ref(){
+ const ks=Object.keys(J),T=(hd,rows)=>`<div class="c tw"><table><tr>${hd.map(x=>`<th>${x}`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}`).join('')}`).join('')}</table></div>`;
+ $('#t-ref').innerHTML=`<div class="c"><b>Rumus</b><p>AK periode = (bulan periode / 12) x persentase predikat x koefisien AK per tahun. Contoh triwulan: 3/12 x 150% x 25 = 9,375. AK integrasi = AK konvensional - nilai dasar. Peningkatan ijazah formal: tambahan 25% x AK kumulatif KP.</p></div>`
+ +T(['Jenjang','Pangkat','AK kumulatif KP','AK kumulatif KJ','Koefisien/tahun','Nilai dasar integrasi'],ks.map(k=>[k,J[k].p.join(', '),J[k].kp,J[k].kj??'-',J[k].k,J[k].d??'-']))
+ +T(['Koefisien per tahun',...Object.keys(PR).map(x=>`${x} (${PR[x]}%)`)],ks.map(k=>[k,...Object.values(PR).map(v=>n3(J[k].k*v/100))]))
+ +`<div class="c"><b>Syarat kenaikan</b><ul><li>Kenaikan pangkat (KP): minimal 2 tahun di pangkat terakhir, AK kumulatif terpenuhi, predikat minimal Baik dalam 2 tahun terakhir.</li><li>Kenaikan jenjang (KJ): tersedia kebutuhan jabatan, AK kumulatif terpenuhi, predikat minimal Baik dalam 1 tahun terakhir, lulus uji kompetensi.</li><li>Kelebihan AK pada KP dalam jenjang yang sama dibawa ke KP berikutnya. Kelebihan AK pada KJ tidak dibawa (pakai habis).</li><li>Penetapan KP: III/a-IV/b oleh PPK setelah persetujuan teknis BKN, IV/b ke IV/c dan IV/c ke IV/d oleh BKN atas nama Presiden, IV/d ke IV/e oleh Presiden.</li></ul></div>`;}
+
+function cfgTab(){const c=cfg();$('#t-cfg').innerHTML=`<div class="c"><b>Pengaturan dokumen cetak</b><div class="g" style="margin-top:10px">${CF.map(([k,l,ty])=>`<div><label>${l}</label>${ty=='t'?`<textarea id="c-${k}" rows="5">${h(c[k])}</textarea>`:`<input id="c-${k}" type="${ty||'text'}" value="${h(c[k])}">`}</div>`).join('')}</div><p><button class="b" onclick="saveC()">Simpan pengaturan</button></p></div>`}
+function saveC(){const c={};CF.forEach(([k])=>c[k]=$('#c-'+k).value);run('save','Pengaturan',{id:'cfg',data:JSON.stringify(c)})}
+</script></body></html>
